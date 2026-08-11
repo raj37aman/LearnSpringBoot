@@ -15,8 +15,8 @@ public class LearnSpringBootApplication implements CommandLineRunner {
     @Autowired
     PaymentService paymentService;
 
-    @Autowired(required = false)
-    NotificationService notificationService;// Fields Dependency Injection // but this is not recommended
+//    @Autowired(required = false)
+//    NotificationService notificationService;// Fields Dependency Injection // but this is not recommended
 
 //    final NotificationService notificationService;// Constructor Dependency Injection// @Autowired not needed // preferred - it can be made final (immutable)
 //    public LearnSpringBootApplication(NotificationService notificationService) {
@@ -34,7 +34,7 @@ public class LearnSpringBootApplication implements CommandLineRunner {
     @Override
     public void run(String... args) throws Exception {
         paymentService.pay();
-        notificationService.send("Payment Done");
+//        notificationService.send("Payment Done");
 
         // To use multiple bean
         for (var notificationService: notificationServiceMap.entrySet()) {
