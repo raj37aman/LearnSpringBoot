@@ -6,6 +6,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 
 @Entity
@@ -22,9 +23,10 @@ public class EmployeeEntity {
     private String name;
     private String email;
     private Integer age;
+    private String role;
     private LocalDate joiningDate;
     private Boolean isActive;
-
+    private BigDecimal salary;
 
 }
 

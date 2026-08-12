@@ -29,6 +29,9 @@ public class LearnSpringBootApplication implements CommandLineRunner {
 
 	public static void main(String[] args) {
         SpringApplication.run(LearnSpringBootApplication.class, args);
+        System.out.println("* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *");
+        System.out.println("* * * * * * * * * * * * * * * * * * * * * * * * * Project Started Successfully! * * * * * * * * * * * * * * * * * * * * * * * * *");
+        System.out.println("* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *");
 	}
 
     @Override

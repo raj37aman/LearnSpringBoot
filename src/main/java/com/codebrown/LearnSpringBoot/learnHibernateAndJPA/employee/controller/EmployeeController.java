@@ -1,21 +1,25 @@
 package com.codebrown.LearnSpringBoot.learnHibernateAndJPA.employee.controller;
 
 import com.codebrown.LearnSpringBoot.learnHibernateAndJPA.employee.dto.EmployeeDTO;
-import com.codebrown.LearnSpringBoot.learnHibernateAndJPA.employee.entity.EmployeeEntity;
-import com.codebrown.LearnSpringBoot.learnHibernateAndJPA.employee.repository.EmployeeRepository;
+import com.codebrown.LearnSpringBoot.learnHibernateAndJPA.employee.service.EmployeeService;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 
 //@Controller// does not have @ResponseBody, so every method need to have @ResponseBody
 @RestController// already has @ResponseBody means all method in the Controller will return JSON/XML directly to the response body (Conversion is done by Jackson library, already installed via spring boot starter web).
 @RequestMapping(path = "/employee")
 public class EmployeeController {
 
-    private final EmployeeRepository employeeRepository;
-    public EmployeeController(EmployeeRepository employeeRepository) {
-        this.employeeRepository = employeeRepository;
+    private final EmployeeService employeeService;
+    public EmployeeController(EmployeeService employeeService) {
+        this.employeeService = employeeService;
     }
 
 
@@ -25,18 +29,37 @@ public class EmployeeController {
     }
 
     @PostMapping(path = "/create")
-    public EmployeeEntity createEmployee(@RequestBody EmployeeEntity employeeEntity) {
-        return employeeRepository.save(employeeEntity);
+    public ResponseEntity<EmployeeDTO> createEmployee(@RequestBody @Valid EmployeeDTO employeeDTO) {
+        EmployeeDTO employee = employeeService.save(employeeDTO);
+        return new ResponseEntity<>(employee, HttpStatus.CREATED);
     }
 
     @GetMapping(path = "/get/employeeList")
-    public List<EmployeeEntity> getAllEmployees() {
-        return employeeRepository.findAll();
+    public List<EmployeeDTO> getAllEmployees() {
+        return employeeService.findAll();
     }
 
     @GetMapping(path = "/get/details/{employeeId}")
-    public EmployeeEntity getEmployeeById(@PathVariable(name = "employeeId") Long id) {
-        return employeeRepository.findById(id).orElse(null);
+    public ResponseEntity<EmployeeDTO> getEmployeeById(@PathVariable(name = "employeeId") Long id) {
+        Optional<EmployeeDTO> employee = employeeService.findById(id);
+        return employee
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    @PutMapping(path = "/update/{employeeId}")
+    public EmployeeDTO updateEmployeeById(@PathVariable(name = "employeeId") Long id, @RequestBody EmployeeDTO employeeDTO) {
+        return employeeService.updateEmployeeById(id, employeeDTO);
+    }
+
+    @PatchMapping(path = "/update/{employeeId}")
+    public EmployeeDTO updateEmployeeDetail(@PathVariable(name = "employeeId") Long id, @RequestBody Map<String, Object> updates) {
+        return employeeService.updateEmployeeDetail(id, updates);
+    }
+
+    @DeleteMapping(path = "/delete/{employeeId}")
+    public boolean deleteEmployeeById(@PathVariable(name = "employeeId") Long id) {
+        return employeeService.deleteById(id);
     }
 
 }
