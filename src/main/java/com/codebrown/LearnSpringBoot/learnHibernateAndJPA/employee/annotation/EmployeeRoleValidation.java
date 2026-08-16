@@ -11,7 +11,7 @@ import java.lang.annotation.Target;
 @Retention(RetentionPolicy.RUNTIME)// When this annotation should be picked up by Java
 @Target({ElementType.FIELD, ElementType.PARAMETER})// which type of element this annotation is being made for
 @Constraint(validatedBy = EmployeeRoleValidator.class)
-public @interface EmployeeRoleValidation {
+public @interface EmployeeRoleValidation {// this will make the class name an annotation
 
     String message() default "Role can be ADMIN, USER, BO";// message when the annotation fails
 

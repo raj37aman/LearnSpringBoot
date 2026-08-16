@@ -1,6 +1,7 @@
 package com.codebrown.LearnSpringBoot.learnHibernateAndJPA.employee.controller;
 
 import com.codebrown.LearnSpringBoot.learnHibernateAndJPA.employee.dto.EmployeeDTO;
+import com.codebrown.LearnSpringBoot.learnHibernateAndJPA.employee.exception.ResourceNotFoundException;
 import com.codebrown.LearnSpringBoot.learnHibernateAndJPA.employee.service.EmployeeService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -10,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Map;
+import java.util.NoSuchElementException;
 import java.util.Optional;
 
 //@Controller// does not have @ResponseBody, so every method need to have @ResponseBody
@@ -44,8 +46,15 @@ public class EmployeeController {
         Optional<EmployeeDTO> employee = employeeService.findById(id);
         return employee
                 .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+                .orElseThrow(() -> new ResourceNotFoundException("Employee Not Found by id: " + id));
     }
+
+//    // to handle exception of this particular class
+//    @ExceptionHandler(NoSuchElementException.class)// this will handle NoSuchElementException in this controller
+//    public ResponseEntity<String> employeeNotFoundException(NoSuchElementException e) {
+//        return new ResponseEntity<>("Employee not found!", HttpStatus.NOT_FOUND);
+//    }
+    // now the exception will be handled globally
 
     @PutMapping(path = "/update/{employeeId}")
     public EmployeeDTO updateEmployeeById(@PathVariable(name = "employeeId") Long id, @RequestBody EmployeeDTO employeeDTO) {

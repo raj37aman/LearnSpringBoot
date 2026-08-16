@@ -7,6 +7,7 @@ import java.util.List;
 
 public class EmployeeRoleValidator implements ConstraintValidator<EmployeeRoleValidation, String> {
 
+    // validation logic
     @Override
     public boolean isValid(String role, ConstraintValidatorContext constraintValidatorContext) {
         List<String> roles = List.of("ADMIN", "BO", "USER");

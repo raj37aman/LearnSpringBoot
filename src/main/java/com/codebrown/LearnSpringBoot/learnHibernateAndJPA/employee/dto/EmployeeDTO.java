@@ -32,7 +32,7 @@ public class EmployeeDTO {
     @NotBlank(message = "Role can not be blank")
 //    @Pattern(regexp = "^(ADMIN|USER)$", message = "Role can be ADMIN or USER")
     @EmployeeRoleValidation
-    private String role;// ADMIN/USER
+    private String role;// ADMIN/BO/USER
 
     @PastOrPresent(message = "Date of joining can not be of future")
     private LocalDate joiningDate;
