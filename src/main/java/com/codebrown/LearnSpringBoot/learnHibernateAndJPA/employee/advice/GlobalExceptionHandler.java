@@ -1,6 +1,7 @@
 package com.codebrown.LearnSpringBoot.learnHibernateAndJPA.employee.advice;
 
 import com.codebrown.LearnSpringBoot.learnHibernateAndJPA.employee.exception.ResourceNotFoundException;
+import org.springframework.context.support.DefaultMessageSourceResolvable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -37,6 +38,7 @@ public class GlobalExceptionHandler {
                 .build();
         return new ResponseEntity<>(apiError, HttpStatus.INTERNAL_SERVER_ERROR);
     }
+/*
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<APIError> handleInputValidationErrors(MethodArgumentNotValidException e) {
@@ -56,5 +58,32 @@ public class GlobalExceptionHandler {
 
         return new ResponseEntity<>(apiError, HttpStatus.BAD_REQUEST);
     }
+*/
+
+    // modifying above method to handle error response also with the generic APIResponse
+    // (APIResponse also contains APIError, so we use it to display error)
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<APIResponse> handleInputValidationErrors(MethodArgumentNotValidException e) {
+
+        // collecting errors default message & breaking into List
+        List<String> errors = e.getAllErrors()
+                .stream()
+                .map(DefaultMessageSourceResolvable::getDefaultMessage)
+                .toList();
+
+        APIError apiError = APIError
+                .builder()
+                .status(HttpStatus.BAD_REQUEST)
+                .message("Input Validation Failed!")
+                .subErrors(errors)
+                .build();
+
+        return buildAPIResponseEntity(apiError);
+    }
+
+    private ResponseEntity<APIResponse> buildAPIResponseEntity(APIError apiError) {
+        return new ResponseEntity<>(new APIResponse(apiError), apiError.getStatus());
+    }
+
 
 }
